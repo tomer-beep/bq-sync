@@ -1,0 +1,48 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: bq-rds-sync
+  namespace: staging
+spec:
+  schedule: "0 2 * * *"
+  concurrencyPolicy: Forbid
+  jobTemplate:
+    spec:
+      backoffLimit: 4
+      template:
+        spec:
+          serviceAccountName: bq-sync-sa
+          containers:
+          - name: bq-rds-sync
+            image: 179631102513.dkr.ecr.us-east-1.amazonaws.com/bq-rds-sync:latest
+            envFrom:
+            - secretRef:
+                name: rds-credentials # currently it is a staging credentials
+
+            env:
+            - name: GCP_PROJECT_ID
+              value: "installer-424909"
+            - name: NODE_ENV
+              value: "staging"
+            - name: GOOGLE_APPLICATION_CREDENTIALS
+              value: "/app/gcp-credentials.json"
+
+            volumeMounts:
+            - name: gcp-credentials
+              mountPath: /app/gcp-credentials.json
+              subPath: gcp-credentials.json
+              readOnly: true
+            resources:
+
+              requests:
+                cpu: 256m
+                memory: 512Mi
+              limits:
+                cpu: 512m
+                memory: 1Gi
+                
+          volumes:
+          - name: gcp-credentials
+            secret:
+              secretName: gcp-credentials
+          restartPolicy: OnFailure

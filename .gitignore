@@ -1,0 +1,17 @@
+node_modules
+.idea
+.env*
+dist
+/dist/
+./src/s3bucket/config-snapshop.json
+# Elastic Beanstalk Files
+.elasticbeanstalk/*
+!.elasticbeanstalk/*.cfg.yml
+!.elasticbeanstalk/*.global.yml
+/src/aws/s3bucket/testing.zip
+/src/aws/s3bucket/config-snapshot.json
+
+gcp-credentials.json
+
+# macOS generated files
+.DS_Store
