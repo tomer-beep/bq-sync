@@ -13,5 +13,6 @@ dist
 
 gcp-credentials.json
 
+*secret*.*
 # macOS generated files
 .DS_Store

@@ -11,18 +11,18 @@ class BigQueryService {
     }
 
     async initializeClient() {
-        if (process.env.AWS_WEB_IDENTITY_TOKEN_FILE && process.env.AWS_ROLE_ARN) {
-            const token = readFileSync(process.env.AWS_WEB_IDENTITY_TOKEN_FILE, 'utf-8');
-            const sts = new STSClient({ region: process.env.AWS_REGION || 'us-east-1' });
-            const { Credentials } = await sts.send(new AssumeRoleWithWebIdentityCommand({
-                RoleArn: process.env.AWS_ROLE_ARN,
-                RoleSessionName: 'bq-sync',
-                WebIdentityToken: token,
-            }));
-            process.env.AWS_ACCESS_KEY_ID = Credentials.AccessKeyId;
-            process.env.AWS_SECRET_ACCESS_KEY = Credentials.SecretAccessKey;
-            process.env.AWS_SESSION_TOKEN = Credentials.SessionToken;
-        }
+        // if (process.env.AWS_WEB_IDENTITY_TOKEN_FILE && process.env.AWS_ROLE_ARN) {
+        //     const token = readFileSync(process.env.AWS_WEB_IDENTITY_TOKEN_FILE, 'utf-8');
+        //     const sts = new STSClient({ region: process.env.AWS_REGION || 'us-east-1' });
+        //     const { Credentials } = await sts.send(new AssumeRoleWithWebIdentityCommand({
+        //         RoleArn: process.env.AWS_ROLE_ARN,
+        //         RoleSessionName: 'bq-sync',
+        //         WebIdentityToken: token,
+        //     }));
+        //     process.env.AWS_ACCESS_KEY_ID = Credentials.AccessKeyId;
+        //     process.env.AWS_SECRET_ACCESS_KEY = Credentials.SecretAccessKey;
+        //     process.env.AWS_SESSION_TOKEN = Credentials.SessionToken;
+        // }
         return new BigQuery();
     }
 

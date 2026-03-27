@@ -8,7 +8,7 @@ spec:
   concurrencyPolicy: Forbid
   jobTemplate:
     spec:
-      backoffLimit: 4
+      backoffLimit: 2
       template:
         spec:
           serviceAccountName: bq-sync-sa
@@ -40,7 +40,7 @@ spec:
               limits:
                 cpu: 512m
                 memory: 1Gi
-                
+
           volumes:
           - name: gcp-credentials
             secret:
