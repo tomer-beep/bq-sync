@@ -1,7 +1,7 @@
 import { BigQuery } from "@google-cloud/bigquery";
-import { STSClient, AssumeRoleWithWebIdentityCommand } from "@aws-sdk/client-sts";
-import { readFileSync } from "fs";
 
+
+//installationAggregatedEvents
 class BigQueryService {
 
     constructor() {
@@ -11,25 +11,13 @@ class BigQueryService {
     }
 
     async initializeClient() {
-        // if (process.env.AWS_WEB_IDENTITY_TOKEN_FILE && process.env.AWS_ROLE_ARN) {
-        //     const token = readFileSync(process.env.AWS_WEB_IDENTITY_TOKEN_FILE, 'utf-8');
-        //     const sts = new STSClient({ region: process.env.AWS_REGION || 'us-east-1' });
-        //     const { Credentials } = await sts.send(new AssumeRoleWithWebIdentityCommand({
-        //         RoleArn: process.env.AWS_ROLE_ARN,
-        //         RoleSessionName: 'bq-sync',
-        //         WebIdentityToken: token,
-        //     }));
-        //     process.env.AWS_ACCESS_KEY_ID = Credentials.AccessKeyId;
-        //     process.env.AWS_SECRET_ACCESS_KEY = Credentials.SecretAccessKey;
-        //     process.env.AWS_SESSION_TOKEN = Credentials.SessionToken;
-        // }
         return new BigQuery();
     }
 
-    async query() {
+    async queryView(viewName) {
         const bigQueryClient = await this.clientPromise;
         
-        const sqlQuery = `SELECT * FROM \`${process.env.GCP_PROJECT_ID}.Data_Views.installationAggregatedEvents\``;
+        const sqlQuery = `SELECT * FROM \`${process.env.GCP_PROJECT_ID}.Data_Views.${viewName}\``;
         const options = {
             query: sqlQuery,
             location: 'US'
